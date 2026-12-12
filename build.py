@@ -182,7 +182,7 @@ BODY["atcap-capstone"] = f'''
       {ul("Led the team across two semesters, including pivots in scope and approach.", "Was the main point of contact with the sponsor and kept her needs at the center of the work.", "Presented the original business process analysis: how the website, application, and review processes worked and what they cost in time and money.", "Defined the areas for improvement and presented the overview of the three technical solutions.")}'''
 
 BODY["cooling-crm"] = f'''
-      <div class="callout"><b>Client:</b> a small supplier of cooling liquids (dielectric immersion fluids, glycol coolants) selling to data centers worldwide. <b>Team:</b> 3 to 5 users across India, Europe and the Americas. <b>My role:</b> project lead and developer. <b>Timeline:</b> one month. <b>Cost to run:</b> $0.</div>
+      <div class="callout"><b>Client:</b> a small supplier of cooling liquids (dielectric immersion fluids, glycol coolants) selling to data centers worldwide. <b>Team:</b> 3 to 5 users across India, Europe and the Americas. <b>My role:</b> project lead and developer. <b>Timeline:</b> one month. <b>Cost to run:</b> $0. <b>Type:</b> volunteer project, done for experience.</div>
       <h2 class="sec">The business problem</h2>
       <table class="t"><tr><th>Area</th><th>Before</th></tr>
         <tr><td>Deal tracking</td><td>Deals, contacts and pricing lived in Excel spreadsheets and handwritten notes, so it was hard to see which deals were at which stage.</td></tr>
@@ -193,11 +193,11 @@ BODY["cooling-crm"] = f'''
       {ul("<strong>Pipeline dashboard</strong> with deals by stage, weighted value per currency (never mixed), win rate, and overdue follow-ups by person.", "<strong>Companies, contacts and deals</strong> with value, rep-chosen confidence, expected close, shipping terms, and sample and trial tracking.", "<strong>Conversation log</strong> for typed call notes and pasted emails, shown as plain text only.", "<strong>Three roles:</strong> Admin sees everything, Manager sees their team, Rep sees only their own customers.", "<strong>People and privacy tools</strong> for inviting staff, deactivating leavers, and handling access and erasure requests.")}
       {shots(("assets/cooling-crm-dashboard.jpg", "Pipeline dashboard with fictional data"), ("assets/cooling-crm-deal.jpg", "Deal page with fictional data"), ("assets/cooling-crm-rep.jpg", "A sales rep sees only their own pipeline"))}
       <h2 class="sec">Security decisions</h2>
-      {ul("Scrypt password hashing, TOTP two-factor sign-in with single-use codes, account lockout, and rate limiting.", "Invites use a random one-time link plus a separate PIN sent another way. Only a hash of the link is stored, and five wrong PINs destroy the invite.", "Role scoping is enforced in one data layer, so a record you cannot see returns &ldquo;Not found&rdquo;.", "Two-factor secrets are encrypted at rest (AES-256-GCM), backups are encrypted and self-verifying, and the audit log is append-only, enforced by database triggers.", "Strict content security policy, HTTPS-only guard, and CSV formula-injection protection.", "No AI features inside the app, so customer data can never leak into AI tools or be hit by prompt injection.")}
+      {ul("Salted scrypt password hashing (a deliberately slow, memory-hard hash, so stolen hashes are costly to crack), TOTP two-factor sign-in with single-use codes, account lockout, and rate limiting.", "Invites use a random one-time link plus a separate PIN sent another way. Only a hash of the link is stored, and five wrong PINs destroy the invite.", "Role scoping is enforced in one data layer, so a record you cannot see returns &ldquo;Not found&rdquo;.", "Two-factor secrets are encrypted at rest (AES-256-GCM), backups are encrypted and self-verifying, and the audit log is append-only, enforced by database triggers.", "Strict content security policy, HTTPS-only guard, and CSV formula-injection protection.", "No AI features inside the app, so customer data can never leak into AI tools or be hit by prompt injection.")}
       <h2 class="sec">How I used AI, and how I checked it</h2>
       <p>I gathered the requirements from the owner, chose the scope and security model, and directed an AI coding assistant (Claude Code) with constraint-driven prompts: requirements, a threat model, and acceptance tests. I reviewed and tested what it produced instead of trusting it. That review caught real problems, for example a Referrer-Policy setting that silently broke form submissions, an HTTPS guard that trusted the wrong address, and password-rule gaps for keyboard walks and leetspeak. I verified each flow in a real browser, and 152 automated tests cover the data layer, authentication and access control.</p>
       <h2 class="sec">Status and honest limits</h2>
-      <p>The system is feature-complete for the agreed scope and is being prepared for handover to the business. It has not been in daily use yet, so I am not claiming measured results such as time saved. It has also not had an independent security review or a legal privacy review, and I make no compliance claims. Not built yet: CSV import and export, an audit-log viewer, and recovery codes.</p>
+      <p>The system is feature-complete for the agreed scope and is being prepared for handover to the business. It has not been in daily use yet, so I am not claiming measured results such as time saved. I security-tested and reviewed it myself, but it has not had a third-party security review or a legal privacy review, and I make no compliance claims. Not built yet: CSV import and export, an audit-log viewer, and recovery codes.</p>
       <div class="callout"><b>About the live demo.</b> The demo is a static page with entirely fictional names, companies and numbers. It has no server or database, nothing is saved, and changes disappear when you refresh. It previews the real app&rsquo;s screens and role behaviour. The real system, with its data, is not publicly accessible.</div>'''
 
 for p in PROJECTS:
@@ -301,7 +301,7 @@ index = f'''
   <section class="wrap section" id="experience">
     {sec_head("03", "Experience", "Where I&rsquo;ve worked and interned.")}
     <div class="scroller">
-      {xp("Dec 2026", "Project Lead and Developer, Custom CRM", "Data center cooling-liquid supplier &middot; one-month project", [
+      {xp("Dec 2026", "Project Lead and Developer, Custom CRM", "Data center cooling-liquid supplier &middot; volunteer project, one month", [
           "Designed and built a self-hosted CRM to replace Excel sheets and handwritten notes for a team of 3 to 5 across India, Europe and the Americas.",
           "Implemented least-privilege access, TOTP two-factor sign-in, encrypted backups and an append-only audit log, backed by 152 automated tests.",
           'Directed AI-assisted development with specification-driven prompts and test-first review. <a href="projects/cooling-crm.html">Read the case study</a>.'])}
@@ -381,8 +381,8 @@ CV_EXP = [
         "Evaluated AI-enabled vulnerability management platforms; recommendations improved remediation workflows and saved 100+ analyst hours."]),
 ]
 CV_PROJ = [
-    ("Project Lead and Developer &middot; Custom CRM for a data center cooling-liquid supplier", "Dec 2026",
-     "Built a self-hosted, free CRM in one month to replace spreadsheet and paper tracking: multi-currency pipeline, role-based access, TOTP two-factor sign-in, encrypted backups, audit log, 152 tests. AI-assisted development with specification-driven prompting and review. Not yet independently security reviewed.", "projects/cooling-crm.html"),
+    ("Project Lead and Developer (volunteer) &middot; Custom CRM for a data center cooling-liquid supplier", "Dec 2026",
+     "Built a self-hosted, free CRM in one month to replace spreadsheet and paper tracking: multi-currency pipeline, role-based access, TOTP two-factor sign-in, encrypted backups, audit log, 152 tests. AI-assisted development with specification-driven prompting and review. Security-tested and self-reviewed; no third-party review yet.", "projects/cooling-crm.html"),
     ("IT Consulting Capstone, Team Lead &middot; ATCAP Home Healthcare Solutions", "Aug 2025 &ndash; May 2026",
      "Led a five-person team delivering a website, a structured job application form, and a Python application-review script. Website uptime improved from about 25% to about 99.9%.", "projects/atcap-capstone.html"),
     ("Vulnerability Assessment Labs", "2026",
