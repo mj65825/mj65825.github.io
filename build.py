@@ -95,6 +95,11 @@ def head(eyebrow, title, lead=""):
 
 # ---------------------------------------------------------------- projects data
 PROJECTS = [
+    dict(slug="cooling-crm", title="Cooling CRM: Custom Sales CRM", tag="Secure App Development &middot; Client Project", tags="ai",
+         desc="A free, self-hosted CRM for a data center cooling-liquid supplier, built in one month to replace Excel sheets and handwritten notes. Role-based access, two-factor sign-in, encrypted backups, 152 tests.",
+         foot="1 MONTH &middot; 152 TESTS &middot; SQLITE", thumb=("img", "assets/cooling-crm-dashboard.jpg"),
+         chips=["Next.js", "TypeScript", "SQLite", "Access control", "2FA", "AI-assisted dev"], links=[("Live demo (fake data)", "https://mj65825.github.io/cooling-crm/")],
+         src="cooling-crm"),
     dict(slug="atcap-capstone", title="ATCAP Senior Capstone", tag="Leadership &middot; IT Consulting", tags="leadership",
          desc="Led a five-person team delivering a reliable website, structured job application form, and automated review script for a home healthcare client.",
          foot="2025&ndash;2026", thumb=("code", ["// website uptime", "{ before: ~25%, after: ~99.9% }", "&darr; $248.33/mo &rarr; $23.00/mo"]),
@@ -176,10 +181,29 @@ BODY["atcap-capstone"] = f'''
       <h2 class="sec">My role as Team Lead</h2>
       {ul("Led the team across two semesters, including pivots in scope and approach.", "Was the main point of contact with the sponsor and kept her needs at the center of the work.", "Presented the original business process analysis: how the website, application, and review processes worked and what they cost in time and money.", "Defined the areas for improvement and presented the overview of the three technical solutions.")}'''
 
+BODY["cooling-crm"] = f'''
+      <div class="callout"><b>Client:</b> a small supplier of cooling liquids (dielectric immersion fluids, glycol coolants) selling to data centers worldwide. <b>Team:</b> 3 to 5 users across India, Europe and the Americas. <b>My role:</b> project lead and developer. <b>Timeline:</b> one month. <b>Cost to run:</b> $0.</div>
+      <h2 class="sec">The business problem</h2>
+      <table class="t"><tr><th>Area</th><th>Before</th></tr>
+        <tr><td>Deal tracking</td><td>Deals, contacts and pricing lived in Excel spreadsheets and handwritten notes, so it was hard to see which deals were at which stage.</td></tr>
+        <tr><td>Pipeline value</td><td>Deals are quoted in several currencies, and there was no clean way to see the pipeline value in each.</td></tr>
+        <tr><td>Follow-ups</td><td>Reminders depended on memory and paper, so follow-ups could slip.</td></tr>
+        <tr><td>Data protection</td><td>Customer contacts and pricing are sensitive, and there was no per-person access control. The business has no IT staff and no budget for per-user CRM licences.</td></tr></table>
+      <h2 class="sec">What I built</h2>
+      {ul("<strong>Pipeline dashboard</strong> with deals by stage, weighted value per currency (never mixed), win rate, and overdue follow-ups by person.", "<strong>Companies, contacts and deals</strong> with value, rep-chosen confidence, expected close, shipping terms, and sample and trial tracking.", "<strong>Conversation log</strong> for typed call notes and pasted emails, shown as plain text only.", "<strong>Three roles:</strong> Admin sees everything, Manager sees their team, Rep sees only their own customers.", "<strong>People and privacy tools</strong> for inviting staff, deactivating leavers, and handling access and erasure requests.")}
+      {shots(("assets/cooling-crm-dashboard.jpg", "Pipeline dashboard with fictional data"), ("assets/cooling-crm-deal.jpg", "Deal page with fictional data"), ("assets/cooling-crm-rep.jpg", "A sales rep sees only their own pipeline"))}
+      <h2 class="sec">Security decisions</h2>
+      {ul("Scrypt password hashing, TOTP two-factor sign-in with single-use codes, account lockout, and rate limiting.", "Invites use a random one-time link plus a separate PIN sent another way. Only a hash of the link is stored, and five wrong PINs destroy the invite.", "Role scoping is enforced in one data layer, so a record you cannot see returns &ldquo;Not found&rdquo;.", "Two-factor secrets are encrypted at rest (AES-256-GCM), backups are encrypted and self-verifying, and the audit log is append-only, enforced by database triggers.", "Strict content security policy, HTTPS-only guard, and CSV formula-injection protection.", "No AI features inside the app, so customer data can never leak into AI tools or be hit by prompt injection.")}
+      <h2 class="sec">How I used AI, and how I checked it</h2>
+      <p>I gathered the requirements from the owner, chose the scope and security model, and directed an AI coding assistant (Claude Code) with constraint-driven prompts: requirements, a threat model, and acceptance tests. I reviewed and tested what it produced instead of trusting it. That review caught real problems, for example a Referrer-Policy setting that silently broke form submissions, an HTTPS guard that trusted the wrong address, and password-rule gaps for keyboard walks and leetspeak. I verified each flow in a real browser, and 152 automated tests cover the data layer, authentication and access control.</p>
+      <h2 class="sec">Status and honest limits</h2>
+      <p>The system is feature-complete for the agreed scope and is being prepared for handover to the business. It has not been in daily use yet, so I am not claiming measured results such as time saved. It has also not had an independent security review or a legal privacy review, and I make no compliance claims. Not built yet: CSV import and export, an audit-log viewer, and recovery codes.</p>
+      <div class="callout"><b>About the live demo.</b> The demo is a static page with entirely fictional names, companies and numbers. It has no server or database, nothing is saved, and changes disappear when you refresh. It previews the real app&rsquo;s screens and role behaviour. The real system, with its data, is not publicly accessible.</div>'''
+
 for p in PROJECTS:
     chips = "".join(f'<span class="chip">{c}</span>' for c in p["chips"])
     btns = "".join(f'<a class="btn btn--primary" href="{u}" target="_blank" rel="noopener">{l} {ARROW}</a>' for l, u in p["links"])
-    btns += f'<a class="btn btn--ghost" href="{GITHUB + '/ai-chatbot' if p['slug'] == 'ai-chatbot' else REPO + '/tree/main/' + p['src']}" target="_blank" rel="noopener">View on GitHub</a>'
+    btns += f'<a class="btn btn--ghost" href="{GITHUB + '/' + p['slug'] if p['slug'] in ('ai-chatbot', 'cooling-crm') else REPO + '/tree/main/' + p['src']}" target="_blank" rel="noopener">View on GitHub</a>'
     body = f'''<section class="wrap detail"><div class="body"><a class="back" href="../index.html#projects">&larr; All projects</a>
       {head(p["tag"], p["title"], p["desc"])}
       <div class="meta">{chips}</div>
@@ -261,7 +285,7 @@ index = f'''
   </section>
 
   <section class="wrap section" id="projects">
-    {sec_head("02", "Projects", "Five projects across vulnerability management, network analysis, AI-assisted development, and team leadership.")}
+    {sec_head("02", "Projects", "Six projects across secure application development, vulnerability management, network analysis, AI-assisted development, and team leadership.")}
     <div class="filter" role="tablist" aria-label="Filter projects">
       <button class="filter__btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
       <button class="filter__btn" data-filter="vuln" role="tab" aria-selected="false">Vulnerability Management</button>
@@ -271,12 +295,16 @@ index = f'''
     </div>
     <div class="pgrid" id="proj-grid">{cards}
     </div>
-    <div class="callout" style="margin-top:26px;"><b>More on GitHub.</b> Write-ups live in my <a href="{REPO}">cybersecurity-portfolio</a> repository and the chatbot has <a href="{GITHUB}/ai-chatbot">its own repo</a>.</div>
+    <div class="callout" style="margin-top:26px;"><b>More on GitHub.</b> Write-ups live in my <a href="{REPO}">cybersecurity-portfolio</a> repository the chatbot has <a href="{GITHUB}/ai-chatbot">its own repo</a>, and the CRM has <a href="{GITHUB}/cooling-crm">its own repo</a> with a <a href="https://mj65825.github.io/cooling-crm/">live fake-data demo</a>.</div>
   </section>
 
   <section class="wrap section" id="experience">
     {sec_head("03", "Experience", "Where I&rsquo;ve worked and interned.")}
     <div class="scroller">
+      {xp("Dec 2026", "Project Lead and Developer, Custom CRM", "Data center cooling-liquid supplier &middot; one-month project", [
+          "Designed and built a self-hosted CRM to replace Excel sheets and handwritten notes for a team of 3 to 5 across India, Europe and the Americas.",
+          "Implemented least-privilege access, TOTP two-factor sign-in, encrypted backups and an append-only audit log, backed by 152 automated tests.",
+          'Directed AI-assisted development with specification-driven prompts and test-first review. <a href="projects/cooling-crm.html">Read the case study</a>.'])}
       {xp("Jul 2026 &ndash; Present", "Cybersecurity Threat Researcher", "KnowBe4 &middot; Arlington, VA", [
           "Investigate phishing emails, analyze malware, and track threat campaigns in the Threat Research Lab.",
           "Label and classify thousands of emails daily to refine detection logic, contributing to a 30%+ reduction in false positives and false negatives.",
@@ -353,6 +381,8 @@ CV_EXP = [
         "Evaluated AI-enabled vulnerability management platforms; recommendations improved remediation workflows and saved 100+ analyst hours."]),
 ]
 CV_PROJ = [
+    ("Project Lead and Developer &middot; Custom CRM for a data center cooling-liquid supplier", "Dec 2026",
+     "Built a self-hosted, free CRM in one month to replace spreadsheet and paper tracking: multi-currency pipeline, role-based access, TOTP two-factor sign-in, encrypted backups, audit log, 152 tests. AI-assisted development with specification-driven prompting and review. Not yet independently security reviewed.", "projects/cooling-crm.html"),
     ("IT Consulting Capstone, Team Lead &middot; ATCAP Home Healthcare Solutions", "Aug 2025 &ndash; May 2026",
      "Led a five-person team delivering a website, a structured job application form, and a Python application-review script. Website uptime improved from about 25% to about 99.9%.", "projects/atcap-capstone.html"),
     ("Vulnerability Assessment Labs", "2026",
