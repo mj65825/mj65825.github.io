@@ -97,7 +97,7 @@ def head(eyebrow, title, lead=""):
 PROJECTS = [
     dict(slug="cooling-crm", title="Cooling CRM: Custom Sales CRM", tag="Secure App Development &middot; Client Project", tags="ai",
          desc="A free, self-hosted CRM for a data center cooling-liquid supplier, built in one month to replace Excel sheets and handwritten notes. Role-based access, two-factor sign-in, encrypted backups, 152 tests.",
-         foot="1 MONTH &middot; 152 TESTS &middot; SQLITE", thumb=("img", "assets/cooling-crm-dashboard.jpg"),
+         foot="DEC 2026 &middot; 152 TESTS &middot; SQLITE", thumb=("img", "assets/cooling-crm-dashboard.jpg"),
          chips=["Next.js", "TypeScript", "SQLite", "Access control", "2FA", "AI-assisted dev"], links=[("Live demo (fake data)", "https://mj65825.github.io/cooling-crm/")],
          src="cooling-crm"),
     dict(slug="atcap-capstone", title="ATCAP Senior Capstone", tag="Leadership &middot; IT Consulting", tags="leadership",
@@ -182,7 +182,7 @@ BODY["atcap-capstone"] = f'''
       {ul("Led the team across two semesters, including pivots in scope and approach.", "Was the main point of contact with the sponsor and kept her needs at the center of the work.", "Presented the original business process analysis: how the website, application, and review processes worked and what they cost in time and money.", "Defined the areas for improvement and presented the overview of the three technical solutions.")}'''
 
 BODY["cooling-crm"] = f'''
-      <div class="callout"><b>Client:</b> a small supplier of cooling liquids (dielectric immersion fluids, glycol coolants) selling to data centers worldwide. <b>Team:</b> 3 to 5 users across India, Europe and the Americas. <b>My role:</b> project lead and developer. <b>Timeline:</b> one month. <b>Cost to run:</b> $0 (SQLite and Node, no subscriptions). That avoids per-user CRM fees, which commonly reach hundreds of dollars a year for a team this size (my estimate). <b>Type:</b> volunteer project, done for experience.</div>
+      <div class="callout"><b>Client:</b> a small supplier of cooling liquids (dielectric immersion fluids, glycol coolants) selling to data centers worldwide. <b>Team:</b> 3 to 5 users across India, Europe and the Americas. <b>My role:</b> project lead and developer. <b>Timeline:</b> December 2026 (one month). <b>Cost to run:</b> $0 (SQLite and Node, no subscriptions). That avoids per-user CRM fees, which commonly reach hundreds of dollars a year for a team this size (my estimate). <b>Type:</b> volunteer project, done for experience.</div>
       <h2 class="sec">The business problem</h2>
       <table class="t"><tr><th>Area</th><th>Before</th></tr>
         <tr><td>Deal tracking</td><td>Deals, contacts and pricing lived in Excel spreadsheets and handwritten notes, so it was hard to see which deals were at which stage.</td></tr>
